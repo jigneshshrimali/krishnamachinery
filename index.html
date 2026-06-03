@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Machinery | Next-Gen Industrial Engineering & Manufacturing Excellence</title>
+    <meta name="description" content="Krishna Machinery delivers world-class industrial machinery, heavy manufacturing solutions, and precision engineering systems trusted globally. Located in Rajkot, Gujarat.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="custom-cursor">
+        <div class="cursor-dot"></div>
+        <svg class="cursor-gear" viewBox="0 0 24 24" fill="none" stroke="#0077ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+    </div>
+
+    <div class="preloader" id="preloader">
+        <div class="preloader-grid"></div>
+        <div class="preloader-content">
+            <div class="mech-loader">
+                <div class="gear-outer"></div>
+                <div class="gear-inner"></div>
+                <div class="core-dot"></div>
+            </div>
+            <div class="load-text-container">
+                <h2 class="load-brand">KRISHNA MACHINERY</h2>
+                <div class="load-status">SYSTEM INITIALIZATION // CORE BOOT</div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="loadProgress"></div>
+                </div>
+                <div class="load-metrics">
+                    <span id="loadPercentage">00</span>%
+                    <span class="tech-hex">SYS_REF: 48A9_KM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="canvas-container">
+        <canvas id="webgl-canvas"></canvas>
+    </div>
+
+    <header class="tech-navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-accent">K</span>RISHNA <span class="logo-sub">MACHINERY</span>
+            </a>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation structural node" aria-expanded="false">
+                <span class="hamburger-box">
+                    <span class="hamburger-inner"></span>
+                </span>
+            </button>
+
+            <div class="nav-menu-wrapper">
+                <nav class="nav-links">
+                    <a href="#hero" class="nav-item active">SYSTEM.HOME</a>
+                    <a href="#about" class="nav-item">OVERVIEW</a>
+                    <a href="#products" class="nav-item">PRODUCTS</a>
+                    <a href="#specifications" class="nav-item">SPECIFICATIONS</a>
+                    <a href="#workflow" class="nav-item">WORKFLOW</a>
+                    <a href="#contact" class="nav-item">INQUIRY</a>
+                </nav>
+                <div class="nav-actions">
+                    <a href="#contact" class="magnetic-btn tech-btn">
+                        <span class="btn-text">INITIALIZE INQUIRY</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="smooth-scroll-wrapper">
+
+        <section id="hero" class="hero-section">
+            <div class="blueprint-overlay"></div>
+            <div class="hero-container">
+                <div class="hero-grid-left">
+                    <div class="tag-terminal" data-aos="fade-down">
+                        <span class="pulse-node"></span> INDUSTRIAL ENGINE RANK: 01 // GLOBAL EXPORT READY
+                    </div>
+                    <h1 class="hero-title" data-aos="fade-up" data-aos-delay="200">
+                        PRECISION <br><span class="text-gradient">ENGINEERING</span><br> WITHOUT COMPROMISE.
+                    </h1>
+                    <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="400">
+                        Architecting heavy-duty machinery systems with ultra-precise tolerances, robust structural integrity, and automated intelligence for modern manufacturing infrastructure.
+                    </p>
+                    <div class="hero-cta-group" data-aos="fade-up" data-aos-delay="600">
+                        <a href="#products" class="magnetic-btn prime-btn">EXPLORE MACHINERY RANGE</a>
+                        <a href="#about" class="sec-btn">TECHNICAL OVERVIEW <span class="arrow">→</span></a>
+                    </div>
+                </div>
+                <div class="hero-grid-right" data-aos="zoom-in-up" data-aos-delay="400">
+                    <div class="spec-telemetry-box glass-panel">
+                        <div class="tel-header">
+                            <span class="tel-title">SYSTEM REALTIME METRICS</span>
+                            <span class="tel-blink">● LIVE</span>
+                        </div>
+                        <div class="tel-row">
+                            <span>AXIAL COMPLIANCE</span>
+                            <span class="text-blue">99.998%</span>
+                        </div>
+                        <div class="tel-row">
+                            <span>TORQUE PROFILE</span>
+                            <span class="text-orange">OPTIMAL</span>
+                        </div>
+                        <div class="tel-row">
+                            <span>STRUCTURAL RIGIDITY</span>
+                            <span>4500 MPa</span>
+                        </div>
+                        <div class="tel-graph">
+                            <div class="graph-bar" style="height: 60%"></div>
+                            <div class="graph-bar" style="height: 85%"></div>
+                            <div class="graph-bar" style="height: 40%"></div>
+                            <div class="graph-bar" style="height: 95%"></div>
+                            <div class="graph-bar" style="height: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-padding overview-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="sec-index">STRUCTURAL OVERVIEW</span>
+                    <h2 class="sec-title">ENGINEERING THE FUTURE OF INDUSTRY</h2>
+                </div>
+                <div class="grid-2col">
+                    <div class="overview-text" data-aos="fade-right">
+                        <h3>We design, manufacture, and assemble heavy industrial solutions that run continuously under extreme loads.</h3>
+                        <p>Based in the manufacturing core of Rajkot, Gujarat, Krishna Machinery stands as a paragon of heavy industrial engineering. We don't build generic configurations; we custom engineer mission-critical hardware engineered to maximize operational uptime and structural longevity.</p>
+                    </div>
+                    <div class="overview-image" data-aos="fade-left">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800" alt="Advanced Engineering Facility" class="tilt-element">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="section-padding products-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="sec-index">PRODUCTION MATRIX</span>
+                    <h2 class="sec-title">HEAVY INDUSTRIAL MACHINERY</h2>
+                </div>
+                
+                <div class="swiper productSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide product-card glass-panel">
+                            <div class="card-image-wrap">
+                                <img src="cnc-machine.jpg" width="800" alt="CNC Milling System">
+                                <div class="card-category">PRECISION SYSTEMS</div>
+                            </div>
+                            <div class="card-body">
+                                <h3>Automated CNC Milling Center</h3>
+                                <p>5-Axis continuous operations, sub-micron execution tolerances, and active liquid cooling matrices.</p>
+                                <div class="card-specs">
+                                    <span>SPINDLE: 24,000 RPM</span>
+                                    <span>AXIS: 5-AXIS CONT.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide product-card glass-panel">
+                            <div class="card-image-wrap">
+                                <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&q=80&w=800" alt="Hydraulic Press">
+                                <div class="card-category">HEAVY FORGING</div>
+                            </div>
+                            <div class="card-body">
+                                <h3>Heavy Hydraulic Press Systems</h3>
+                                <p>Monolithic frame structures engineered for deep draw operations with intelligent digital control loops.</p>
+                                <div class="card-specs">
+                                    <span>FORCE: 1200 TONNAGE</span>
+                                    <span>STROKE: 800 MM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide product-card glass-panel">
+                            <div class="card-image-wrap">
+                                <img src="https://images.unsplash.com/photo-1616401784845-180882ba9ba8?auto=format&fit=crop&q=80&w=800" alt="Rotary Processing Systems">
+                                <div class="card-category">PROCESSING PLS</div>
+                            </div>
+                            <div class="card-body">
+                                <h3>High-Output Industrial Extruders</h3>
+                                <p>High thermal stability screw profiles designed for extreme continuous polymer and metallic extrusion pipelines.</p>
+                                <div class="card-specs">
+                                    <span>THROUGHPUT: 5T/HR</span>
+                                    <span>TEMP RANGE: 450°C</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="specifications" class="section-padding specs-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="sec-index">TECHNICAL TELEMETRY</span>
+                    <h2 class="sec-title">ENGINEERING SPECIFICATIONS</h2>
+                </div>
+                
+                <div class="specs-table-wrapper" data-aos="fade-up">
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>SYSTEM PARAMETER</th>
+                                <th>STANDARD CONFIGURATION</th>
+                                <th>HIGH-PERFORMANCE LEVEL</th>
+                                <th>TOLERANCE VECTOR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Kinematic Accuracy</td>
+                                <td>± 0.005 mm</td>
+                                <td>± 0.001 mm</td>
+                                <td>ISO 230-2 Certified</td>
+                            </tr>
+                            <tr>
+                                <td>Structural Base Composition</td>
+                                <td>Meehanite Cast Iron</td>
+                                <td>Mineral Composite Gantry</td>
+                                <td>Vibration Dampening Optimized</td>
+                            </tr>
+                            <tr>
+                                <td>Thermal Displacement Delta</td>
+                                <td>0.012 mm / 10°C</td>
+                                <td>0.003 mm / 10°C</td>
+                                <td>Active Compensation Matrix</td>
+                            </tr>
+                            <tr>
+                                <td>Control Architecture</td>
+                                <td>Siemens SINUMERIK</td>
+                                <td>Custom Real-Time EtherCAT</td>
+                                <td>Deterministic Cycle &lt; 1ms</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow" class="section-padding workflow-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="sec-index">EXECUTION PIPELINE</span>
+                    <h2 class="sec-title">OUR PRODUCTION WORKFLOW</h2>
+                </div>
+                
+                <div class="workflow-steps">
+                    <div class="flow-step" data-aos="fade-up" data-aos-delay="100">
+                        <div class="step-num">// CAD</div>
+                        <h4>CAD/FEA Engineering</h4>
+                        <p>Finite Element Analysis to stress-test high load capacities virtually before raw fabrication begins.</p>
+                    </div>
+                    <div class="flow-step" data-aos="fade-up" data-aos-delay="200">
+                        <div class="step-num">// FAB</div>
+                        <h4>Precision Machining</h4>
+                        <p>Heavy block casting elements milled using state-of-the-art infrastructure for total structural fidelity.</p>
+                    </div>
+                    <div class="flow-step" data-aos="fade-up" data-aos-delay="300">
+                        <div class="step-num">// CHK</div>
+                        <h4>Laser Interferometry</h4>
+                        <p>Validation of geometric metrics using high-frequency laser tracks ensuring micron-level execution alignment.</p>
+                    </div>
+                    <div class="flow-step" data-aos="fade-up" data-aos-delay="400">
+                        <div class="step-num">// SYS</div>
+                        <h4>Deployment & Comm.</h4>
+                        <p>On-site plant integration, structural levelling, and SCADA control deployment by certified engineers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding stats-section">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <h2 class="counter" data-target="1500">0</h2>
+                    <p>MACHINES DEPLOYED GLOBALLY</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="25">0</h2>
+                    <p>YEARS OF ADVANCED ENGINEERING</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="99">0</h2>
+                    <p>FACTORY UPTIME EFFICIENCY (%)</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="12">0</h2>
+                    <p>MICRON AXIAL REPEATABILITY (μ)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-padding contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="sec-index">DATA ACQUISITION</span>
+                    <h2 class="sec-title">INITIALIZE INDUSTRIAL INQUIRY</h2>
+                </div>
+                
+                <div class="grid-2col">
+                    <div class="inquiry-form-wrap glass-panel" data-aos="fade-right">
+                        <form class="tech-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>PROCUREMENT ENGINEER NAME *</label>
+                                    <input type="text" required placeholder="e.g., John Doe">
+                                </div>
+                                <div class="form-group">
+                                    <label>CORPORATE EMAIL ADDRESS *</label>
+                                    <input type="email" required placeholder="e.g., engineer@company.com">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>TARGET MACHINERY CLASSIFICATION</label>
+                                <select>
+                                    <option>Automated CNC Milling Center</option>
+                                    <option>Heavy Hydraulic Press Systems</option>
+                                    <option>High-Output Industrial Extruders</option>
+                                    <option>Custom Industrial Design Specification</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>TECHNICAL REQUIREMENT OVERVIEW</label>
+                                <textarea rows="5" placeholder="Specify load requirements, tolerances, material throughput profiles..."></textarea>
+                            </div>
+                            <button type="submit" class="magnetic-btn prime-btn form-submit">SUBMIT DISPATCH RFQ</button>
+                        </form>
+                    </div>
+                    
+                    <div class="contact-info-wrap" data-aos="fade-left">
+                        <div class="info-card glass-panel">
+                            <h4>KRISHNA MACHINERY HQ</h4>
+                            <p>Mahavir Niwas, Rajputpara Main Road,<br>Opposite Bus Stand, Rajputpara,<br>Rajkot, Gujarat - 360001, India</p>
+                            <div class="meta-field">TEL_COMM: +91 281 XXXXXXX</div>
+                            <div class="meta-field">NET_ROUTING: info@krishnamachinery.fake</div>
+                        </div>
+                        <div class="map-container glass-panel">
+                            <div class="mock-map">
+                                <div class="map-grid-line"></div>
+                                <div class="map-node"></div>
+                                <span class="map-lat-long">LOC REFS: 22.3039° N, 70.8022° E</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="tech-footer">
+            <div class="container footer-content">
+                <div>
+                    <a href="#" class="nav-logo"><span class="logo-accent">K</span>RISHNA MACHINERY</a>
+                    <p class="footer-meta">ARCHITECTING HIGH-PERFORMANCE MANUFACTURING SOLUTIONS CORES FOR SECURE UPSTREAM INDUSTRIAL CAPACITY.</p>
+                </div>
+                <div class="footer-links-group">
+                    <div class="footer-col">
+                        <h5>SYSTEM NODES</h5>
+                        <a href="#hero">HOME GATEWAY</a>
+                        <a href="#about">ARCHITECTURE</a>
+                        <a href="#products">PRODUCTION MATRIX</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>COMPLIANCE</h5>
+                        <a href="#">ISO 9001:2015</a>
+                        <a href="#">CE COMPLIANT</a>
+                        <a href="#">INDUSTRY 4.0</a>
+                    </div>
+                </div>
+            </div>
+            <div class="container footer-bottom">
+                <span>© 2026 KRISHNA MACHINERY. ALL PRODUCTION RIGHTS RESERVED.</span>
+                <span>SYSTEM CORE AUTH LEVEL: SECURE_ROOT</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,913 @@
+/* --- Core Structural Variables & System Overrides --- */
+:root {
+    --bg-dark: #0d0f12;
+    --bg-graphite: #13171c;
+    --steel-border: #242b35;
+    --electric-blue: #0077ff;
+    --titanium-silver: #cbd5e1;
+    --orange-energy: #ff6600;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --grid-color: rgba(0, 119, 255, 0.03);
+    
+    --font-header: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-tech: 'Sora', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    scroll-behavior: initial;
+    width: 100%;
+}
+
+/* --- Blueprint Grid Overlay Base Layer --- */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- Precision Custom Blueprint Cursor with Rotating Gear --- */
+.custom-cursor {
+    width: 32px;
+    height: 32px;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    display: none;
+    will-change: transform;
+}
+@media (min-width: 1024px) {
+    .custom-cursor { display: block; }
+}
+.cursor-dot {
+    width: 4px;
+    height: 4px;
+    background: var(--orange-energy);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.cursor-gear {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: center center;
+    animation: rotateGear 8s linear infinite;
+    backface-visibility: hidden;
+}
+@keyframes rotateGear {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- Advanced Engineering Preloader --- */
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #090b0d;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.preloader-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(rgba(0, 119, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 119, 255, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+.preloader-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+.mech-loader {
+    position: relative;
+    width: 100px;
+    height: 100px;
+}
+.gear-outer {
+    width: 100px;
+    height: 100px;
+    border: 4px dashed var(--electric-blue);
+    border-radius: 50%;
+    animation: rotateGear 4s linear infinite;
+}
+.gear-inner {
+    width: 60px;
+    height: 60px;
+    border: 3px dashed var(--orange-energy);
+    border-radius: 50%;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    animation: rotateGear 2s linear infinite reverse;
+}
+.core-dot {
+    width: 12px;
+    height: 12px;
+    background: var(--text-primary);
+    border-radius: 50%;
+    position: absolute;
+    top: 44px;
+    left: 44px;
+}
+.load-text-container {
+    text-align: center;
+}
+.load-brand {
+    font-family: var(--font-header);
+    letter-spacing: 5px;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+.load-status {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+}
+.progress-bar-wrap {
+    width: 240px;
+    height: 2px;
+    background: rgba(255,255,255,0.05);
+    margin: 1rem auto;
+    position: relative;
+}
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--electric-blue);
+}
+.load-metrics {
+    font-family: var(--font-tech);
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    width: 240px;
+    margin: 0 auto;
+}
+
+/* --- Background Engine Graphics Panel --- */
+.canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+#webgl-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* --- Technical Cross-Browser Architecture Navigation --- */
+.tech-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--steel-border);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    background: rgba(13, 15, 18, 0.85);
+    transition: background 0.3s ease;
+}
+.nav-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+.nav-logo {
+    font-family: var(--font-header);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    text-decoration: none;
+    z-index: 1002;
+}
+.logo-accent { color: var(--electric-blue); }
+.logo-sub {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+}
+
+/* Menu Layout Wrapper */
+.nav-menu-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 3.5rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2.5rem;
+}
+.nav-item {
+    font-family: var(--font-tech);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+.nav-item:hover, .nav-item.active {
+    color: var(--electric-blue);
+}
+
+/* Responsive Structural Modifications (Mobile/Tablet Side Navigation Grid) */
+@media (max-width: 1023px) {
+    .menu-toggle {
+        display: block !important;
+    }
+    .nav-menu-wrapper {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 320px;
+        height: 100vh;
+        background: rgba(13, 17, 22, 0.98);
+        border-left: 1px solid var(--steel-border);
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 4rem 3rem;
+        gap: 3rem;
+        z-index: 1001;
+        transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-menu-wrapper.is-active {
+        right: 0;
+    }
+    .nav-links {
+        flex-direction: column;
+        gap: 2rem;
+        width: 100%;
+    }
+    .nav-item {
+        font-size: 16px;
+        width: 100%;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .nav-actions {
+        width: 100%;
+        display: block !important;
+    }
+    .nav-actions .magnetic-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Hamburger Engine Visual Architecture */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1002;
+}
+.hamburger-box {
+    width: 24px;
+    height: 18px;
+    display: inline-block;
+    position: relative;
+}
+.hamburger-inner, .hamburger-inner::before, .hamburger-inner::after {
+    width: 24px;
+    height: 2px;
+    background-color: var(--text-primary);
+    position: absolute;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+}
+.hamburger-inner {
+    top: 50%;
+    transform: translateY(-50%);
+}
+.hamburger-inner::before { content: ""; top: -8px; }
+.hamburger-inner::after { content: ""; bottom: -8px; }
+
+/* Hamburger Active Mechanical Transforms */
+.menu-toggle.is-active .hamburger-inner {
+    background-color: transparent !important;
+}
+.menu-toggle.is-active .hamburger-inner::before {
+    transform: translateY(8px) rotate(45deg);
+}
+.menu-toggle.is-active .hamburger-inner::after {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* --- Custom Industrial Buttons --- */
+.magnetic-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.75rem;
+    font-family: var(--font-tech);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border-radius: 0px;
+    overflow: hidden;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.tech-btn {
+    border: 1px solid var(--electric-blue);
+    color: var(--text-primary);
+    background: transparent;
+}
+.tech-btn:hover {
+    background: var(--electric-blue);
+    box-shadow: 0 0 15px rgba(0, 119, 255, 0.4);
+}
+.prime-btn {
+    background: var(--electric-blue);
+    color: white;
+    border: none;
+}
+.prime-btn:hover {
+    background: #0062d4;
+    box-shadow: 0 0 20px rgba(0, 119, 255, 0.5);
+}
+.sec-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    font-family: var(--font-tech);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+/* --- Layout Systems & Structural Frameworks --- */
+.smooth-scroll-wrapper {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+.section-padding {
+    padding: clamp(4rem, 8vh, 8rem) 0;
+}
+.grid-2col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+@media (min-width: 1024px) {
+    .grid-2col { grid-template-columns: 1fr 1fr; }
+}
+
+/* --- Technical Glass Panels Architecture --- */
+.glass-panel {
+    background: rgba(19, 23, 28, 0.7);
+    border: 1px solid var(--steel-border);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+/* --- Section Formatting Aesthetics --- */
+.section-header {
+    margin-bottom: clamp(3rem, 6vh, 6rem);
+    border-left: 3px solid var(--electric-blue);
+    padding-left: 1.5rem;
+}
+.sec-index {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    color: var(--orange-energy);
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+.sec-title {
+    font-family: var(--font-header);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+/* --- Industrial Hero Canvas Area --- */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+}
+.hero-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+@media (min-width: 1024px) {
+    .hero-container { grid-template-columns: 1.2fr 0.8fr; }
+}
+.tag-terminal {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    background: rgba(255,255,255,0.02);
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--steel-border);
+}
+.pulse-node {
+    width: 6px;
+    height: 6px;
+    background: #00ff66;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00ff66;
+}
+.hero-title {
+    font-family: var(--font-header);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 2rem;
+}
+.text-gradient {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--text-primary);
+}
+.hero-subtitle {
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 600px;
+    margin-bottom: 3rem;
+}
+.hero-cta-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* Telemetry Diagnostics Module Box */
+.spec-telemetry-box {
+    padding: 2rem;
+    border-top: 3px solid var(--electric-blue);
+}
+.tel-header {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-tech);
+    font-size: 11px;
+    border-bottom: 1px solid var(--steel-border);
+    padding-bottom: 1rem;
+    margin-bottom: 1.5rem;
+}
+.tel-blink { color: #00ff66; animation: pulse 1.5s infinite; }
+.tel-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-body);
+    font-size: 13px;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}
+.text-blue { color: var(--electric-blue); font-weight: 600; }
+.text-orange { color: var(--orange-energy); font-weight: 600; }
+.tel-graph {
+    margin-top: 2rem;
+    height: 60px;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    background: rgba(0,0,0,0.2);
+    padding: 10px;
+    border: 1px solid var(--steel-border);
+}
+.graph-bar {
+    flex: 1;
+    background: linear-gradient(to top, var(--electric-blue), var(--orange-energy));
+    height: 10%;
+    transition: height 0.5s ease;
+}
+
+/* --- Overview Content Configuration --- */
+.overview-text h3 {
+    font-family: var(--font-header);
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+}
+.overview-text p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+.overview-image img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--steel-border);
+    filter: grayscale(100%);
+    transition: filter 0.5s ease;
+}
+.overview-image:hover img { filter: grayscale(0%); }
+
+/* --- Production Swiper Slider Portfolio Array --- */
+.product-card {
+    border-bottom: 3px solid var(--steel-border);
+    transition: border-color 0.4s ease;
+}
+.product-card:hover {
+    border-color: var(--electric-blue);
+}
+.card-image-wrap {
+    position: relative;
+    overflow: hidden;
+    height: 300px;
+}
+.card-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.product-card:hover .card-image-wrap img {
+    transform: scale(1.05);
+}
+.card-category {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    background: var(--bg-dark);
+    padding: 0.3rem 0.7rem;
+    font-family: var(--font-tech);
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-left: 2px solid var(--orange-energy);
+}
+.card-body {
+    padding: 2rem;
+}
+.card-body h3 {
+    font-family: var(--font-header);
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+.card-body p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+.card-specs {
+    border-top: 1px solid var(--steel-border);
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-tech);
+    font-size: 11px;
+    color: var(--electric-blue);
+}
+
+/* --- Telemetry Specifications Matrix Template --- */
+.specs-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: rgba(19, 23, 28, 0.5);
+    border: 1px solid var(--steel-border);
+    -webkit-overflow-scrolling: touch;
+}
+.specs-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+    min-width: 800px;
+}
+.specs-table th {
+    background: rgba(0,0,0,0.4);
+    font-family: var(--font-tech);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    padding: 1.25rem 2rem;
+    border-bottom: 2px solid var(--steel-border);
+}
+.specs-table td {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--steel-border);
+    font-family: var(--font-body);
+}
+.specs-table tr:hover td {
+    background: rgba(255,255,255,0.01);
+    color: var(--electric-blue);
+}
+
+/* --- Workflow Flow Pipeline Architecture --- */
+.workflow-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+@media (min-width: 768px) {
+    .workflow-steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1200px) {
+    .workflow-steps { grid-template-columns: repeat(4, 1fr); }
+}
+.flow-step {
+    background: rgba(255,255,255,0.01);
+    border: 1px solid var(--steel-border);
+    padding: 2.5rem 2rem;
+    position: relative;
+}
+.step-num {
+    font-family: var(--font-tech);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: rgba(0, 119, 255, 0.4);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+}
+.flow-step h4 {
+    font-family: var(--font-header);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+.flow-step p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* --- Metrics Metric Statistics Container --- */
+.stats-section {
+    background: #090b0d;
+    border-top: 1px solid var(--steel-border);
+    border-bottom: 1px solid var(--steel-border);
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+@media (min-width: 1024px) {
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.stat-item {
+    text-align: center;
+}
+.stat-item h2 {
+    font-family: var(--font-header);
+    font-size: clamp(2.5rem, 4vw, 4.5rem);
+    color: var(--electric-blue);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.stat-item p {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+}
+
+/* --- Technical Inquiry Matrix Form Elements --- */
+.tech-form {
+    padding: 2.5rem;
+}
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+@media (min-width: 768px) {
+    .form-row { grid-template-columns: 1fr 1fr; }
+}
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group label {
+    display: block;
+    font-family: var(--font-tech);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--steel-border);
+    padding: 1rem;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    border-radius: 0px;
+    transition: border-color 0.3s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+.form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--electric-blue);
+}
+.form-submit {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+/* Geolocation Visual Elements Architecture */
+.info-card {
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+}
+.info-card h4 {
+    font-family: var(--font-header);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+.info-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+.meta-field {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    color: var(--orange-energy);
+    margin-bottom: 0.5rem;
+}
+.mock-map {
+    height: 250px;
+    background: #090b0d;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--steel-border);
+}
+.map-grid-line {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(var(--steel-border) 1px, transparent 0);
+    background-size: 15px 15px;
+}
+.map-node {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    background: var(--electric-blue);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 15px var(--electric-blue);
+}
+.map-node::after {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--electric-blue);
+    border-radius: 50%;
+    top: -10px;
+    left: -10px;
+    animation: pulse 2s infinite;
+}
+.map-lat-long {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    font-family: var(--font-tech);
+    font-size: 9px;
+    color: var(--text-secondary);
+}
+
+/* --- Premium Technical Platform Footer --- */
+.tech-footer {
+    background: #07080a;
+    border-top: 1px solid var(--steel-border);
+    padding: 4rem 0 2rem 0;
+}
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    justify-content: space-between;
+    margin-bottom: 4rem;
+}
+@media (min-width: 1024px) {
+    .footer-content { flex-direction: row; }
+}
+.footer-meta {
+    max-width: 400px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 1rem;
+}
+.footer-links-group {
+    display: flex;
+    gap: 4rem;
+}
+.footer-col h5 {
+    font-family: var(--font-tech);
+    font-size: 11px;
+    color: var(--orange-energy);
+    margin-bottom: 1.5rem;
+    letter-spacing: 1px;
+}
+.footer-col a {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-decoration: none;
+    margin-bottom: 0.75rem;
+}
+.footer-col a:hover { color: var(--electric-blue); }
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-tech);
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 2rem;
+}
+
+/* Global Keyframe Systems Animation definitions */
+@keyframes pulse {
+    0% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 0.6; }
+}
